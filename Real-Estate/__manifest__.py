@@ -3,7 +3,7 @@
  'category': "",
  'version': "18.0.0.1.0",
  'depends': [
-     'base', 'contacts'
+     'base', 'contacts','account'
  ],
  'data': [
      'security/ir.model.access.csv',
@@ -13,7 +13,13 @@
      'views/estate_property_image_view.xml',
      'views/estate_property_feature_views.xml',
      'views/estate_property_offer_views.xml',
-     'data/order_sequence.xml'
+     'views/estate_property_viewing_view.xml',
+     'views/estate_property_tag_views.xml',
+     'views/estate_property_rental_views.xml',
+     'wizards/estate_property_viewing_reschdule_views.xml',
+     'wizards/estate_property_rental_renewal_wizard_view.xml',
+     'data/sequence.xml',
+     'data/cron.xml'
  ],
  'assets' : {
  }

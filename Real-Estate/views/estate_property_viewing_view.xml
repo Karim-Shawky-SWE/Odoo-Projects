@@ -1,0 +1,95 @@
+<odoo>
+    <record id="estate_property_viewing_view_view_list" model="ir.ui.view">
+        <field name="name">estate.property.viewing.view.list</field>
+        <field name="model">estate.property.viewing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="viewing_date"/>
+                <field name="duration"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="estate_property_viewing_view_form" model="ir.ui.view">
+        <field name="name">estate.property.viewing.view.view.form</field>
+        <field name="model">estate.property.viewing</field>
+        <field name="arch" type="xml">
+            <form string="Viewing Form" >
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button class="btn-primary" type="object" name="action_complete_viewing" string="Completing" invisible="state != 'scheduled'"/>
+                    <button class="btn-secondary" type="object" name="action_cancel_viewing" string="Canceling" invisible="state != 'scheduled'"/>
+                    <button class="btn-primary" type="object" name="action_reschedule_viewing" string="Reschedule" invisible="state != 'cancelled'"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="name" string="Viewing Code"/>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General Info.">
+                            <field name="property_id" readonly="state == 'completed'"/>
+                            <field name="partner_id" readonly="state == 'completed'"/>
+                            <field name="user_id" readonly="state == 'completed'"/>
+                        </group>
+                        <group string="Details">
+                            <field name="viewing_date" readonly="state == 'completed'"/>
+                            <field name="duration" readonly="state == 'completed'"/>
+                            <field name="notes" readonly="state == 'completed'"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="estate_property_viewing_view_search" model="ir.ui.view">
+        <field name="name">estate.property.viewing.view.search</field>
+        <field name="model">estate.property.viewing</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="name" string="Name" filter_domain="[('name','ilike',self)]"/>
+                <field name="partner_id" filter_domain="['|','|',('partner_id.name', 'ilike' , self), ('partner_id.phone', 'ilike', self), ('partner_id.email', 'ilike', self)]"/>
+                <separator/>
+                <filter string="My Records" name="my_records" domain="[('user_id','=',uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Partner" name="partner_id" context="{'group_by':'partner_id'}"/>
+                    <filter string="State" name="state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="estate_property_viewing_cancel_action" model="ir.actions.server">
+        <field name="name">Cancel Viewing</field>
+        <field name="model_id" ref="model_estate_property_viewing"/>
+        <field name="binding_model_id" ref="model_estate_property_viewing"/>
+        <field name="state">code</field>
+        <field name="code">
+            action= records.action_cancel_viewing()
+        </field>
+    </record>
+
+    <record id="estate_property_viewing_complete_action" model="ir.actions.server">
+        <field name="name">Complete Viewing</field>
+        <field name="model_id" ref="model_estate_property_viewing"/>
+        <field name="binding_model_id" ref="model_estate_property_viewing"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_complete_viewing()
+        </field>
+    </record>
+
+    <record id="estate_property_viewing_action" model="ir.actions.act_window">
+        <field name="name">Viewing Property</field>
+        <field name="res_model">estate.property.viewing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="estate_property_viewing_view" name="Viewing Property" parent="Real_Estate_viewing_menu_root" action="estate_property_viewing_action" sequence="25"/>
+</odoo>

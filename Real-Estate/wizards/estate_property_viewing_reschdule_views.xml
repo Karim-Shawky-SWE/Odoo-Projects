@@ -1,0 +1,27 @@
+<odoo>
+    <record id="estate_property_viewing_reschdule_view_form" model="ir.ui.view">
+        <field name="name">estate.property.viewing.reschdule.view.form</field>
+        <field name="model">estate.property.reschedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="New Date Rescheduling">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="viewing_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="viewing_date"/>
+                            <field name="duration"/>
+                        </group>
+                    </group>
+                </sheet>
+                    <footer>
+                        <button name="action_confirm" type="object" class="btn-primary" string="Confirm"/>
+                        <button special="cancel" string="Cancel"/>
+                    </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

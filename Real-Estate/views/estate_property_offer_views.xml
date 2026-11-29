@@ -3,7 +3,7 @@
         <field name="name">estate.property.offer.view.list</field>
         <field name="model">estate.property.offer</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-danger="status == 'refused'" decoration-warning="status == 'draft'" decoration-success="status == 'accepted'">
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="property_id"/>
@@ -52,6 +52,7 @@
             <search string="Search Title">
                 <field name="name" string="Name" filter_domain="[('name','ilike',self)]"/>
                 <field name="property_id" string="Property ID"/>
+                <field name="status" string="Status"/>
             </search>
         </field>
     </record>

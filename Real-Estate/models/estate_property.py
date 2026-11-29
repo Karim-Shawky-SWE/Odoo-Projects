@@ -1,16 +1,19 @@
-from itertools import count
-
 from odoo import fields, models, api
+from odoo.exceptions import UserError
+
 
 class EstateProperty(models.Model):
     _name = 'estate.property'
+    _description = 'Estate Property'
 
     name = fields.Char(string="Name", required=True)
     description = fields.Text(string="Description")
     property_type_id = fields.Many2one('estate.property.type')
     owner_id = fields.Many2one('res.partner', string="Owner")
     salesperson_id = fields.Many2one('res.users', string='Salesperson')
-    company_id = fields.Many2one('res.company', string='Company')
+    company_id = fields.Many2one(
+        'res.company', string='Company',
+        default=lambda self: self.env.company)
     postcode = fields.Char(string="Postcode")
     address = fields.Char(string="Address")
     bedrooms = fields.Integer(string="Bedrooms", required=True)
@@ -19,39 +22,73 @@ class EstateProperty(models.Model):
     is_garden = fields.Boolean(default=False)
     garden_area = fields.Integer(string="Garden Area (M²)")
     expected_price = fields.Monetary(string="Expected Price")
-    currency_id = fields.Many2one('res.currency', related="company_id.currency_id", string="Currency", readonly=True)
-    is_available = fields.Boolean(default=True)
+    currency_id = fields.Many2one(
+        'res.currency', related="company_id.currency_id",
+        string="Currency", readonly=True)
+    is_available = fields.Boolean(
+        compute='_compute_is_available', store=True)
     status = fields.Selection([
         ('available', 'Available'),
         ('reserved', 'Reserved'),
         ('sold', 'Sold'),
         ('rented', 'Rented'),
     ], default='available')
-    date_listed = fields.Date(string="Date Listed", default= fields.Date.today)
+    date_listed = fields.Date(string="Date Listed", default=fields.Date.today)
 
     feature_ids = fields.Many2many('estate.property.feature', string='Features')
-    image_ids = fields.One2many('estate.property.image', string='Images', inverse_name="property_id")
+    image_ids = fields.One2many(
+        'estate.property.image', 'property_id', string='Images')
     total_area = fields.Float(string="Total Area", compute='_compute_total_area')
     owner_phone = fields.Char(related='owner_id.phone', string="Owner Phone")
-    property_type_name = fields.Char(related='property_type_id.name', string="Property Type Name")
+    property_type_name = fields.Char(
+        related='property_type_id.name', string="Property Type Name")
 
-    offer_ids = fields.One2many('estate.property.offer', string="Offers", inverse_name="property_id")
-    best_offer = fields.Monetary(string="Best Offer", compute='_compute_best_offer')
-    offer_count = fields.Integer(string="Offer Count", compute='_compute_offer_count')
+    offer_ids = fields.One2many(
+        'estate.property.offer', 'property_id', string="Offers")
+    offer_count = fields.Integer(
+        string="Offer Count", compute='_compute_offer_count')
+    best_offer_id = fields.Many2one(
+        'estate.property.offer', string="Best Offer Record",
+        compute='_compute_best_offer_id', store=True)
+    best_offer = fields.Monetary(
+        string="Best Offer", related='best_offer_id.price',
+        currency_field='currency_id')
+
+    tags_ids = fields.Many2many('estate.property.tag', string="Tags")
+
+    @api.depends('status')
+    def _compute_is_available(self):
+        for record in self:
+            record.is_available = record.status == 'available'
 
     @api.depends('garden_area', 'living_area', 'is_garden')
     def _compute_total_area(self):
         for record in self:
-            record.total_area = record.living_area + (record.garden_area if record.garden_area else 0)
+            record.total_area = record.living_area + (
+                record.garden_area if record.is_garden and record.garden_area else 0)
 
-    @api.depends('offer_ids')
-    def _compute_best_offer(self):
+    @api.depends('offer_ids.price')
+    def _compute_best_offer_id(self):
         for record in self:
-            record.best_offer = max(record.offer_ids.mapped('price'), default=0)
-            print(record.best_offer)
+            record.best_offer_id = max(
+                record.offer_ids, key=lambda o: (o.price, -o.id), default=False)
 
     @api.depends('offer_ids')
     def _compute_offer_count(self):
         for record in self:
             record.offer_count = len(record.offer_ids)
-        
+
+    def action_accept_best_offer(self):
+        for record in self:
+            if record.status != 'available':
+                raise UserError('Can not accept offers for not available properties')
+            if not record.offer_ids:
+                raise UserError('No Offers Yet')
+            winner = record.best_offer_id
+            (record.offer_ids - winner).write({'status': 'refused'})
+            winner.status = 'accepted'
+            record.status = 'reserved'
+
+    def set_available(self):
+        for record in self:
+            record.status = 'available'

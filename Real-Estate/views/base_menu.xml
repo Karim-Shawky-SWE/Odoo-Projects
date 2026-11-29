@@ -1,13 +1,18 @@
 <odoo>
     <menuitem id="Real_Estate_menu_root"
-              name="Real-Estate" sequence="7"/>
+              name="Properties" sequence="7"/>
+    <menuitem id="Real_Estate_viewing_menu_root"
+              name="Viewing" sequence="8"/>
+    <menuitem id="Real_Estate_rental_menu_root"
+          name="Rental" sequence="9"/>
     <menuitem id="Real_Estate_menu"
               name="Properties"
               parent="Real_Estate_menu_root" sequence="33"/>
     <menuitem id="Real_Estate_property_type_menu"
-              name="Property Types"
+              name="Details"
               parent="Real_Estate_menu_root" sequence="34"/>
     <menuitem id="Real_Estate_property_offer_menu"
-              name="Property Offers"
+              name="Offers"
               parent="Real_Estate_menu_root" sequence="35"/>
+
 </odoo>

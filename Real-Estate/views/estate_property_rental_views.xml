@@ -1,0 +1,91 @@
+<odoo>
+    <record id="estate_property_rental_view_list" model="ir.ui.view">
+        <field name="name">estate.property.rental.view.list</field>
+        <field name="model">estate.property.rental</field>
+        <field name="arch" type="xml">
+            <list string="List Title" decoration-danger="state in ['expired', 'cancelled']" decoration-success="state=='active'">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="tenant_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="monthly_rent"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="estate_property_rental_view_form" model="ir.ui.view">
+        <field name="name">estate.property.rental.view.form</field>
+        <field name="model">estate.property.rental</field>
+        <field name="arch" type="xml">
+            <form string="Form Title">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_activate" class="btn-primary" string="Activate" type='object' invisible="state != 'draft'"/>
+                    <button name="action_renewal" string="Renew" type='object' invisible="state not in ['active', 'expired']"/>
+                    <button name="action_expire" string="Expire" type='object' invisible="state != 'active'"/>
+                    <button name="action_cancel" string="Cancel" type='object' invisible="state not in ['active', 'draft']"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo"
+                                   string="Invoices"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="name" string="Rental Contract Name"/>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group string="Contract Details">
+                        <group string="General Info.">
+                            <field name="property_id"/>
+                            <field name="tenant_id"/>
+                            <field name="company_id"/>
+                            <field name="monthly_rent"/>
+                            <field name="deposit"/>
+                            <field name="previous_rental_id"/>
+                        </group>
+                        <group string="Duration Details">
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="is_renewed"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="estate_property_rental_view_search" model="ir.ui.view">
+        <field name="name">estate.property.rental.view.search</field>
+        <field name="model">estate.property.rental</field>
+        <field name="arch" type="xml">
+            <search string="Search Title">
+                <field name="name" string="Name" filter_domain="[('name','ilike',self)]"/>
+                <field name="tenant_id" filter_domain="[('tenant_id.name','=', self),('tenant_id.phone', '=', self), ('tenant_id.email', '=', self)]"/>
+                <field name="start_date"/>
+                <field name="company_id"/>
+                <field name="is_renewed"/>
+                <separator />
+                <group string="State Search" expand="0">
+                    <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                    <filter string="active" name="active" domain="[('state','=','active')]"/>
+                    <filter string="expired" name="expired" domain="[('state','=','expired')]"/>
+                    <filter string="cancelled" name="cancelled" domain="[('state','=','cancelled')]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="estate_property_rental_action" model="ir.actions.act_window">
+        <field name="name">Estate Property Rental</field>
+        <field name="res_model">estate.property.rental</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id='estate_property_rental_view' name="Estate Property Rental" parent="Real_Estate_rental_menu_root" action="estate_property_rental_action" sequence="6"/>
+</odoo>
