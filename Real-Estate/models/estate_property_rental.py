@@ -1,5 +1,5 @@
+from dateutil.relativedelta import relativedelta
 from datetime import timedelta
-
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError, UserError
 
@@ -13,17 +13,22 @@ class EstatePropertyRental(models.Model):
     start_date = fields.Date(string='Start Date', required=True)
     end_date = fields.Date(string='End Date', required=True)
     monthly_rent = fields.Float(string='Monthly Rent', required=True)
-    deposit = fields.Float(string='Deposit', required=True)
+    currency_id = fields.Many2one('res.currency', related='property_id.currency_id', readonly=True)
+    deposit = fields.Monetary(
+        string='Deposit',
+        groups='estate_management.group_estate_manager,estate_management.group_estate_accountant',
+        currency_field="currency_id"
+    )
     state = fields.Selection([
         ('draft','Draft'),
         ('active','Active'),
         ('expired','Expired'),
         ('cancelled','Cancelled'),
-    ], string='draft', default='draft')
+    ], string='draft', default='draft', index=True)
     note = fields.Text(string='Note')
     company_id = fields.Many2one('res.company', string='Company')
 
-    is_renewed = fields.Boolean(string='Is Renewed')
+    is_renewed = fields.Boolean(string='Is Renewed', readonly=True)
 
     previous_rental_id = fields.Many2one('estate.property.rental', string='Previous Rental', default="None")
 
@@ -34,6 +39,34 @@ class EstatePropertyRental(models.Model):
     )
     invoice_count = fields.Integer(string='Invoice Count', compute='_compute_invoice_count')
     rent_product_id = fields.Many2one('product.product', string='Products')
+
+    payment_ids = fields.One2many('estate.property.rental.payment',inverse_name= 'rental_id')
+    payment_count = fields.Integer(string='Payment Count', compute='_compute_payment_count')
+    total_paid = fields.Monetary(string='Total', compute='_compute_total_payment')
+    remaining_amount = fields.Monetary(string='Remaining', compute='_compute_remaining_amount')
+
+    reminder_sent = fields.Boolean(string='Expiration Reminder Sent',default=False,copy=False)
+
+    @api.depends('payment_ids.amount', 'payment_ids.state')
+    def _compute_payment_count(self):
+        for record in self:
+            record.payment_count = len(record.payment_ids)
+
+    @api.depends('payment_ids.amount', 'payment_ids.state')
+    def _compute_total_payment(self):
+        for record in self:
+            total=0
+            for payment in record.payment_ids:
+                total += payment.amount
+            record.total_paid = total
+
+    @api.depends('total_paid','remaining_amount')
+    def _compute_remaining_amount(self):
+        for record in self:
+            diff = relativedelta(record.end_date, record.start_date)
+            duration_in_month = diff.years * 12 + diff.months
+            total_rent = duration_in_month * record.monthly_rent
+            record.remaining_amount = total_rent - record.total_paid
 
     @api.depends('invoice_ids')
     def _compute_invoice_count(self):
@@ -165,6 +198,33 @@ class EstatePropertyRental(models.Model):
             'name': 'Rental Invoices',
             'res_model': 'account.move',
             'view_mode': 'list,form',
-            'domain': [('rental_id', '=', self.id)],
+            'context': {
+                'default_rental_id': self.id,
+             },
             'target': 'current',
+        }
+
+    def action_view_payment(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'View Payments',
+            'res_model': 'estate.property.rental.payment',
+            'view_mode': 'list,form',
+            'context': {
+                'default_rental_id': self.id,
+            },
+            'target': 'new',
+        }
+
+    def action_register_payment(self):
+        self.ensure_one()
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Rental Payment',
+            'res_model': 'estate.property.rental.payment.wizard',
+            'view_mode': 'form',
+            'domain': [('rental_id', '=', self.id)],
+            'target': 'new',
         }

@@ -4,6 +4,7 @@ from odoo.exceptions import UserError
 
 class EstateProperty(models.Model):
     _name = 'estate.property'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Estate Property'
 
     name = fields.Char(string="Name", required=True)
@@ -32,7 +33,7 @@ class EstateProperty(models.Model):
         ('reserved', 'Reserved'),
         ('sold', 'Sold'),
         ('rented', 'Rented'),
-    ], default='available')
+    ], default='available', index=True)
     date_listed = fields.Date(string="Date Listed", default=fields.Date.today)
 
     feature_ids = fields.Many2many('estate.property.feature', string='Features')
@@ -54,7 +55,22 @@ class EstateProperty(models.Model):
         string="Best Offer", related='best_offer_id.price',
         currency_field='currency_id')
 
+    maintenance_ids = fields.One2many('estate.property.maintenance', 'property_id', string="Maintenance Records")
+    maintenance_count = fields.Integer(compute='_compute_maintenance_count', store=True)
+    maintenance_cost = fields.Monetary(compute='_compute_maintenance_cost', store=True, currency_field='currency_id')
+
     tags_ids = fields.Many2many('estate.property.tag', string="Tags")
+    
+
+    @api.depends('maintenance_ids')
+    def _compute_maintenance_count(self):
+        for record in self:
+            record.maintenance_count = len(record.maintenance_ids)
+
+    @api.depends('maintenance_ids.actual_cost')
+    def _compute_maintenance_cost(self):
+        for record in self:
+            record.maintenance_cost = sum(record.maintenance_ids.mapped('actual_cost'))
 
     @api.depends('status')
     def _compute_is_available(self):
@@ -92,3 +108,30 @@ class EstateProperty(models.Model):
     def set_available(self):
         for record in self:
             record.status = 'available'
+
+
+    def action_view_maintenance(self):
+        self.ensure_one()
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Maintenance Requests',
+            'res_model': 'estate.property.maintenance',
+            'view_mode': 'list,form',
+            'domain': [('property_id', '=', self.id)],
+            'target': 'current',
+        }
+
+    def action_open_status_wizard(self):
+        self.ensure_one()
+
+        return{
+            'type': 'ir.actions.act_window',
+            'name': 'Change Current Status',
+            'res_model': 'estate.property.status.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_property_id': self.id,
+            }
+        }

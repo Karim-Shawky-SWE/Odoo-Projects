@@ -1,0 +1,37 @@
+<odoo>
+    <record id="estate_property_rental_payment_wizard_view_form" model="ir.ui.view">
+        <field name="name">estate.property.rental.payment.wizard.view.form</field>
+        <field name="model">estate.property.rental.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Buttons and statusbar go here -->
+                </header>
+                <sheet string="Rental payment">
+                    <div class="oe_title">
+                        <h1>
+                            <label for="rental_id" string="Rental"/>
+                            <field name="rental_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="payment_date"/>
+                            <field name="payment_method"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary "/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

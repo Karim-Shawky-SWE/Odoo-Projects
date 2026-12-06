@@ -1,2 +1,4 @@
 from . import estate_property_reschedule_wizard
 from . import estate_property_rental_renewal_wizard
+from . import estate_property_status_wizard
+from . import estate_property_rental_payment_wizard

@@ -7,4 +7,6 @@ from . import estate_property_viewing
 from . import estate_property_tag
 from . import estate_property_rental
 from . import cron
-from . import move_account
+from . import account_move
+from . import estate_property_maintenance
+from . import estate_property_rental_payment

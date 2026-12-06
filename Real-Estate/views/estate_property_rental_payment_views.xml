@@ -1,0 +1,66 @@
+<odoo>
+    <record id="estate_property_rental_payment_view_list" model="ir.ui.view">
+        <field name="name">estate.property.rental.payment.view.list</field>
+        <field name="model">estate.property.rental.payment</field>
+        <field name="arch" type="xml">
+            <list string="Payment List" decoration-danger="state=='cancelled'" decoration-success="state=='registered'">
+                <field name="name"/>
+                <field name="rental_id"/>
+                <field name="amount"/>
+                <field name="payment_date"/>
+                <field name="payment_method"/>
+            </list>
+        </field>
+    </record>
+    <record id="estate_property_rental_payment_view_form" model="ir.ui.view">
+        <field name="name">estate.property.rental.payment.view.form</field>
+        <field name="model">estate.property.rental.payment</field>
+        <field name="arch" type="xml">
+            <form string="Form Title">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="name" string="Payment Code"/>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="rental_id"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="payment_date"/>
+                            <field name="payment_method"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="estate_property_rental_payment_view_search" model="ir.ui.view">
+        <field name="name">estate.property.rental.payment.view.search</field>
+        <field name="model">estate.property.rental.payment</field>
+        <field name="arch" type="xml">
+            <search string="Search Title">
+                <field name="name" string="Name" filter_domain="[('name','ilike',self)]"/>
+                <field name="rental_id" string="Rental Contract" filter_domain="[('tenant_id.name','=',self),('tenant_id.phone','=',self),('property_id.name', '=', self)]"/>
+                <group string="By payment method">
+                    <field name="payment_method" string="Registered" filter_domain="[('payment_method','=','registered')]"/>
+                    <field name="payment_method" string="Cancelled" filter_domain="[('payment_method','=','cancelled')]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="estate_property_rental_payment_action" model="ir.actions.act_window">
+        <field name="name">Estate Property Rental Payment</field>
+        <field name="res_model">estate.property.rental.payment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="estate_property_rental_payment_view" name="Estate Property Rental Payment" parent="Real_Estate_rental_payment_menu_root" action="estate_property_rental_payment_action" sequence="38"/>
+</odoo>

@@ -5,6 +5,10 @@
               name="Viewing" sequence="8"/>
     <menuitem id="Real_Estate_rental_menu_root"
           name="Rental" sequence="9"/>
+    <menuitem id="Real_Estate_maintenance_menu_root"
+          name="Maintenance" sequence="10"/>
+    <menuitem id="Real_Estate_rental_payment_menu_root"
+          name="Rental Payment" sequence="11"/>
     <menuitem id="Real_Estate_menu"
               name="Properties"
               parent="Real_Estate_menu_root" sequence="33"/>
@@ -14,5 +18,4 @@
     <menuitem id="Real_Estate_property_offer_menu"
               name="Offers"
               parent="Real_Estate_menu_root" sequence="35"/>
-
 </odoo>

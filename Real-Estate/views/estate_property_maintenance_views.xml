@@ -1,0 +1,102 @@
+<odoo>
+    <record id="estate_property_maintenance_view_list" model="ir.ui.view">
+        <field name="name">estate.property.maintenance.view.list</field>
+        <field name="model">estate.property.maintenance</field>
+        <field name="arch" type="xml">
+            <list string="List Title" decoration-danger="state=='cancelled'" decoration-success="state=='done'" decoration-warning="state=='in_progress'">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="requester_id"/>
+                <field name="technician_id"/>
+                <field name="maintenance_type"/>
+                <field name="request_date"/>
+                <field name="estimated_cost"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="estate_property_maintenance_view_form" model="ir.ui.view">
+        <field name="name">estate.property.maintenance.view.form</field>
+        <field name="model">estate.property.maintenance</field>
+        <field name="arch" type="xml">
+            <form string="Form Title">
+                <header>
+                    <button name="action_confirm" type="object"
+                            string="Confirm"
+                            invisible="state != 'draft'"
+                            groups="Real-Estate.group_estate_user,Real-Estate.group_estate_manager"/>/>
+
+                    <button name="action_start" type="object"
+                            string="Start"
+                            invisible="state != 'confirmed'"
+                            groups="Real-Estate.group_estate_technician,Real-Estate.group_estate_manager"/>
+
+                    <button name="action_complete" type="object"
+                            string="Complete"
+                            invisible="state != 'in_progress'"
+                            groups="Real-Estate.group_estate_technician,Real-Estate.group_estate_manager"/>
+
+                    <button name="action_cancel" type="object"
+                            string="Cancel"
+                            invisible="state not in ['draft', 'confirmed']"
+                            groups="Real-Estate.group_estate_user,Real-Estate.group_estate_manager"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General Info.">
+                            <field name="property_id"/>
+                            <field name="requester_id"/>
+                            <field name="technician_id"/>
+                            <field name="company_id"/>
+                            <field name="maintenance_type"/>
+                            <field name="priority"/>
+                            <field name="description"/>
+                            <field name="notes"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="request_date"/>
+                            <field name="scheduled_date"/>
+                            <field name="completion_date"/>
+                        </group>
+                        <group string="financial">
+                            <field name="estimated_cost"/>
+                            <field name="actual_cost"  groups="your_module.group_estate_manager"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="estate_property_maintenance_view_search" model="ir.ui.view">
+        <field name="name">estate.property.maintenance.view.search</field>
+        <field name="model">estate.property.maintenance</field>
+        <field name="arch" type="xml">
+            <search string="Search Title">
+                <field name="state" string="State" filter_domain="[('state','ilike',self)]"/>
+                <group expand="0" string="priority">
+                    <field name="priority" string="Low" filter_domain="[('priority','=','low')]"/>
+                    <field name="priority" string="Normal" filter_domain="[('priority','=','normal')]"/>
+                    <field name="priority" string="High" filter_domain="[('priority','=','high')]"/>
+                    <field name="priority" string="Urgent" filter_domain="[('priority','=','urgent')]"/>
+                </group>
+                <group expand="0" string="Maintenance Type">
+                    <field name="maintenance_type" string="Preventive" filter_domain="[('maintenance_type', '=', 'preventive')]"/>
+                    <field name="maintenance_type" string="Corrective" filter_domain="[('maintenance_type', '=', 'corrective')]"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="estate_property_maintenance_action" model="ir.actions.act_window">
+        <field name="name">Estate Property Maintenance</field>
+        <field name="res_model">estate.property.maintenance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="estate_property_maintenance_view" name="Maintenance" parent="Real_Estate_maintenance_menu_root" action="estate_property_maintenance_action" sequence="14"/>
+</odoo>

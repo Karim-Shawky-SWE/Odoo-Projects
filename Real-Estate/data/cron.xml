@@ -4,11 +4,33 @@
             <field name="name">Estate: Expire Rentals</field>
             <field name="model_id" ref="model_estate_cron"/>
             <field name="state">code</field>
-            <field name="code">model._cron_expire_rentals()</field>
+            <field name="code">Real-Estate._cron_expire_rentals()</field>
             <field name="user_id" ref="base.user_root"/>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
             <field name="active" eval="True"/>
+        </record>
+        <record id="ir_cron_expire_rentals" model="ir.cron">
+            <field name="name">Expire Rental Contracts</field>
+            <field name="model_id" ref="model_estate_property_rental"/>
+            <field name="state">code</field>
+            <field name="code">Real-Estate._cron_expire_rentals()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Send expiration reminders -->
+
+        <record id="ir_cron_rental_expiration_reminders" model="ir.cron">
+            <field name="name">Rental Expiration Reminders</field>
+            <field name="model_id" ref="model_estate_property_rental"/>
+            <field name="state">code</field>
+            <field name="code">Real-Estate._cron_send_expiration_reminders()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+
         </record>
     </data>
 </odoo>

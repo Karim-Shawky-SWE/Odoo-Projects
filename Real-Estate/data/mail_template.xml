@@ -1,0 +1,57 @@
+<odoo>
+    <record id="mail_template_rental_expiration"
+            model="mail.template">
+
+        <field name="name">Rental Expiration Reminder</field>
+
+        <field name="model_id"
+               ref="model_estate_property_rental"/>
+
+        <field name="subject">
+            Rental Expiration Reminder - {{ object.name }}
+        </field>
+
+        <field name="email_from">
+            {{ user.email_formatted }}
+        </field>
+
+        <field name="email_to">
+            {{ object.tenant_id.email }}
+        </field>
+
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello,</p>
+
+                <p>
+                    This is a reminder that the rental contract
+                    <strong t-out="object.name"/>
+                    is approaching its expiration date.
+                </p>
+
+                <ul>
+                    <li>
+                        Property:
+                        <span t-out="object.property_id.name"/>
+                    </li>
+
+                    <li>
+                        Tenant:
+                        <span t-out="object.tenant_id.name"/>
+                    </li>
+
+                    <li>
+                        Expiration Date:
+                        <span t-out="object.end_date"/>
+                    </li>
+                </ul>
+
+                <p>
+                    Please contact the tenant to discuss
+                    the rental contract renewal.
+                </p>
+            </div>
+        </field>
+
+    </record>
+</odoo>

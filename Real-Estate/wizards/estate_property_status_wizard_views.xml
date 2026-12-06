@@ -1,0 +1,29 @@
+<odoo>
+    <record id="estate_property_status_wizard_view_form" model="ir.ui.view">
+        <field name="name">estate.property.status.wizard.view.form</field>
+        <field name="model">estate.property.status.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Property Status">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="property_id" string="Property"/>
+                            <field name="property_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="New Status Details">
+                            <field name="current_status"/>
+                            <field name="new_status" placeholder="Select State"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

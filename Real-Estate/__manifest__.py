@@ -3,10 +3,11 @@
  'category': "",
  'version': "18.0.0.1.0",
  'depends': [
-     'base', 'contacts','account'
+     'base', 'contacts', 'account', 'mail'
  ],
  'data': [
      'security/ir.model.access.csv',
+     'security/security.xml',
      'views/base_menu.xml',
      'views/estate_property_views.xml',
      'views/estate_property_type_views.xml',
@@ -16,16 +17,18 @@
      'views/estate_property_viewing_view.xml',
      'views/estate_property_tag_views.xml',
      'views/estate_property_rental_views.xml',
+     'views/estate_property_maintenance_views.xml',
      'wizards/estate_property_viewing_reschdule_views.xml',
      'wizards/estate_property_rental_renewal_wizard_view.xml',
+     'wizards/estate_property_status_wizard_views.xml',
+     'views/report_views.xml',
      'data/sequence.xml',
-     'data/cron.xml'
+     'data/cron.xml',
+     'data/mail_template.xml'
  ],
- 'assets' : {
+ 'assets': {
  }
- ,
+    ,
  'license': 'LGPL-3',
  'application': True,
  }
-
-

@@ -25,6 +25,7 @@
                     <button name="action_renewal" string="Renew" type='object' invisible="state not in ['active', 'expired']"/>
                     <button name="action_expire" string="Expire" type='object' invisible="state != 'active'"/>
                     <button name="action_cancel" string="Cancel" type='object' invisible="state not in ['active', 'draft']"/>
+                    <button name="action_create_invoice" string="Create Invoice" type='object' invisible="state not in ['active', 'draft']" class="btn-primary "/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
@@ -36,6 +37,15 @@
                             <field name="invoice_count" widget="statinfo"
                                    string="Invoices"/>
                         </button>
+                        <button name="action_view_invoices"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text"
+                                invisible="invoice_count == 0">
+                            <field name="invoice_count" widget="statinfo"
+                                   string="Invoices"/>
+                        </button>
+
                     </div>
                     <div class="oe_title">
                         <h1>
@@ -43,22 +53,41 @@
                             <field name="name"/>
                         </h1>
                     </div>
-                    <group string="Contract Details">
-                        <group string="General Info.">
-                            <field name="property_id"/>
-                            <field name="tenant_id"/>
-                            <field name="company_id"/>
-                            <field name="monthly_rent"/>
-                            <field name="deposit"/>
-                            <field name="previous_rental_id"/>
-                        </group>
-                        <group string="Duration Details">
-                            <field name="start_date"/>
-                            <field name="end_date"/>
-                            <field name="is_renewed"/>
-                        </group>
-                    </group>
+                    <notebook>
+                        <page string="Contract Info" sequence="2">
+                            <group string="Contract Details">
+                                <group string="General Info.">
+                                    <field name="property_id"/>
+                                    <field name="tenant_id"/>
+                                    <field name="company_id"/>
+                                    <field name="monthly_rent"/>
+                                    <field name="deposit"/>
+                                    <field name="rent_product_id"/>
+                                    <field name="previous_rental_id" invisible="not previous_rental_id"/>
+                                </group>
+                                <group string="Duration Details">
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="is_renewed"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Invoices" sequence="3">
+                            <field name="invoice_ids" readonly="1">
+                                <list string="Rental Invoices">
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="invoice_date_due"/>
+                                    <field name="rental_period_start"/>
+                                    <field name="rental_period_end"/>
+                                    <field name="amount_total"/>
+                                    <field name="payment_state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
