@@ -18,7 +18,7 @@ class EstateRentalCron(models.AbstractModel):
     def _cron_expire_rentals(self):
         today = fields.Date.today()
 
-        rentals = self.search([
+        rentals = self.env['estate.property.rental'].search([
             ('state', '=', 'active'),
             ('end_date', '<', today),
         ])
@@ -36,7 +36,7 @@ class EstateRentalCron(models.AbstractModel):
         today = fields.Date.today()
         reminder_date = today + timedelta(days=7)
 
-        rentals = self.search([
+        rentals = self.env['estate.property.rental'].search([
             ('state', '=', 'active'),
             ('end_date', '>=', today),
             ('end_date', '<=', reminder_date),

@@ -1,3 +1,5 @@
+from pip._internal.commands import index
+
 from odoo import fields, models, api
 from datetime import timedelta
 
@@ -13,7 +15,7 @@ class EstatePropertyOffer(models.Model):
         ('draft', 'Draft'),
         ('accepted', 'Accepted'),
         ('refused', 'Refused'),
-    ], default='draft')
+    ], default='draft', index=True, copy=False)
     validity = fields.Integer(string="Validity (Days)", default=7)
     date_deadline = fields.Date(string="Date of Deadline", compute="_compute_date_deadline", store=True, readonly=True)
 

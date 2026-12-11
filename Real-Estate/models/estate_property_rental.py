@@ -6,6 +6,7 @@ from odoo.exceptions import ValidationError, UserError
 class EstatePropertyRental(models.Model):
     _name = 'estate.property.rental'
     _description = 'Estate Property Rental'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     name = fields.Char(required=True, default='New', readonly=True)
     property_id = fields.Many2one('estate.property', required=True, string='Property', ondelete='cascade')
@@ -86,7 +87,7 @@ class EstatePropertyRental(models.Model):
             if record.end_date and record.end_date < record.start_date:
                 raise ValidationError('End date must be after start date')
 
-    @api.constrains('price')
+    @api.constrains('monthly_rent')
     def _check_price(self):
         for record in self:
             if record.monthly_rent <= 0:

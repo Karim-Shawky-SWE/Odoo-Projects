@@ -67,7 +67,7 @@
                         </group>
                         <group string="financial">
                             <field name="estimated_cost"/>
-                            <field name="actual_cost"  groups="your_module.group_estate_manager"/>
+                            <field name="actual_cost"  groups="Real-Estate.group_estate_manager"/>
                         </group>
                     </group>
                 </sheet>

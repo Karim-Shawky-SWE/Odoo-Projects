@@ -1,357 +1,485 @@
+<!--<odoo>-->
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+<!--    &lt;!&ndash; PROPERTY REPORT                   &ndash;&gt;-->
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+<!--    <record id="view_estate_property_pivot"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.pivot</field>-->
+<!--        <field name="model">estate.property</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <pivot string="Property Analysis">-->
+<!--                <field name="status" type="row"/>-->
+<!--                <field name="create_date" type="col" interval="month"/>-->
+<!--                <field name="total_area" type="measure"/>-->
+<!--            </pivot>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_property_graph"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.graph</field>-->
+<!--        <field name="model">estate.property</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <graph string="Property Analysis" type="bar">-->
+<!--                <field name="status"/>-->
+<!--                <field name="total_area" type="measure"/>-->
+<!--            </graph>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_property_search" model="ir.ui.view">-->
+<!--        <field name="name">estate.property.search.report</field>-->
+<!--        <field name="model">estate.property</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <search string="Property Analysis">-->
+<!--                <field name="name"/>-->
+<!--                <field name="status"/>-->
+
+<!--                <filter name="available"-->
+<!--                        string="Available"-->
+<!--                        domain="[('status','=','available')]"/>-->
+
+<!--                <filter name="sold"-->
+<!--                        string="Sold"-->
+<!--                        domain="[('status','=','sold')]"/>-->
+
+<!--                <group expand="0" string="Group By">-->
+<!--                    <filter name="group_status"-->
+<!--                            string="Status"-->
+<!--                            context="{'group_by':'status'}"/>-->
+
+<!--                    <filter name="group_date"-->
+<!--                            string="Creation Date"-->
+<!--                            context="{'group_by':'create_date:month'}"/>-->
+<!--                </group>-->
+<!--            </search>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_estate_property_report" model="ir.actions.act_window">-->
+<!--        <field name="name">Property Analysis</field>-->
+<!--        <field name="res_model">estate.property</field>-->
+<!--        <field name="view_mode">pivot,graph</field>-->
+<!--        <field name="search_view_id"-->
+<!--               ref="view_estate_property_search"/>-->
+<!--    </record>-->
+
+
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+<!--    &lt;!&ndash; RENTAL REPORT                     &ndash;&gt;-->
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+
+<!--    <record id="view_estate_rental_pivot"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.rental.pivot</field>-->
+<!--        <field name="model">estate.property.rental</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <pivot string="Rental Analysis">-->
+<!--                <field name="state" type="row"/>-->
+<!--                <field name="start_date" type="col"-->
+<!--                       interval="month"/>-->
+<!--                <field name="monthly_rent" type="measure"/>-->
+<!--            </pivot>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_rental_graph"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.rental.graph</field>-->
+<!--        <field name="model">estate.property.rental</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <graph string="Rental Analysis"-->
+<!--                   type="bar">-->
+<!--                <field name="state"/>-->
+<!--                <field name="monthly_rent" type="measure"/>-->
+<!--            </graph>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_rental_search_report"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.rental.search.report</field>-->
+<!--        <field name="model">estate.property.rental</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <search string="Rental Analysis">-->
+
+<!--                <field name="name"/>-->
+<!--                <field name="property_id"/>-->
+<!--                <field name="tenant_id"/>-->
+<!--                <field name="state"/>-->
+
+<!--                <filter name="active_rentals"-->
+<!--                        string="Active"-->
+<!--                        domain="[('state','=','active')]"/>-->
+
+<!--                <filter name="expired_rentals"-->
+<!--                        string="Expired"-->
+<!--                        domain="[('state','=','expired')]"/>-->
+
+<!--                <group expand="0" string="Group By">-->
+
+<!--                    <filter name="group_state"-->
+<!--                            string="Status"-->
+<!--                            context="{'group_by':'state'}"/>-->
+
+<!--                    <filter name="group_tenant"-->
+<!--                            string="Tenant"-->
+<!--                            context="{'group_by':'tenant_id'}"/>-->
+
+<!--                    <filter name="group_property"-->
+<!--                            string="Property"-->
+<!--                            context="{'group_by':'property_id'}"/>-->
+
+<!--                    <filter name="group_start_date"-->
+<!--                            string="Start Date"-->
+<!--                            context="{'group_by':'start_date:month'}"/>-->
+
+<!--                </group>-->
+
+<!--            </search>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_estate_rental_report"-->
+<!--            model="ir.actions.act_window">-->
+<!--        <field name="name">Rental Analysis</field>-->
+<!--        <field name="res_model">estate.property.rental</field>-->
+<!--        <field name="view_mode">pivot,graph</field>-->
+<!--        <field name="search_view_id"-->
+<!--               ref="view_estate_rental_search_report"/>-->
+<!--    </record>-->
+
+
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+<!--    &lt;!&ndash; MAINTENANCE REPORT                &ndash;&gt;-->
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+
+<!--    <record id="view_estate_maintenance_pivot"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.maintenance.pivot</field>-->
+<!--        <field name="model">estate.property.maintenance</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <pivot string="Maintenance Analysis">-->
+
+<!--                <field name="state" type="row"/>-->
+<!--                <field name="create_date" type="col"-->
+<!--                       interval="month"/>-->
+
+<!--                <field name="estimated_cost" type="measure"/>-->
+<!--                <field name="actual_cost" type="measure"/>-->
+
+<!--            </pivot>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_maintenance_graph"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.maintenance.graph</field>-->
+<!--        <field name="model">estate.property.maintenance</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <graph string="Maintenance Costs"-->
+<!--                   type="bar">-->
+
+<!--                <field name="state"/>-->
+<!--                <field name="actual_cost" type="measure"/>-->
+
+<!--            </graph>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_maintenance_search"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.maintenance.search</field>-->
+<!--        <field name="model">estate.property.maintenance</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <search string="Maintenance Analysis">-->
+
+<!--                <field name="property_id"/>-->
+<!--                <field name="technician_id"/>-->
+<!--                <field name="state"/>-->
+
+<!--                <group expand="0" string="Group By">-->
+
+<!--                    <filter name="group_maintenance_state"-->
+<!--                            string="Status"-->
+<!--                            context="{'group_by':'state'}"/>-->
+
+<!--                    <filter name="group_technician"-->
+<!--                            string="Technician"-->
+<!--                            context="{'group_by':'technician_id'}"/>-->
+
+<!--                    <filter name="group_property"-->
+<!--                            string="Property"-->
+<!--                            context="{'group_by':'property_id'}"/>-->
+
+<!--                </group>-->
+
+<!--            </search>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_estate_maintenance_report"-->
+<!--            model="ir.actions.act_window">-->
+<!--        <field name="name">Maintenance Analysis</field>-->
+<!--        <field name="res_model">estate.property.maintenance</field>-->
+<!--        <field name="view_mode">pivot,graph</field>-->
+<!--        <field name="search_view_id"-->
+<!--               ref="view_estate_maintenance_search"/>-->
+<!--    </record>-->
+
+
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+<!--    &lt;!&ndash; RENTAL PAYMENT REPORT             &ndash;&gt;-->
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+
+<!--    <record id="view_estate_payment_pivot"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.rental.payment.pivot</field>-->
+<!--        <field name="model">estate.property.rental.payment</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <pivot string="Payment Analysis">-->
+
+<!--                <field name="payment_method" type="row"/>-->
+<!--                <field name="payment_date" type="col"  interval="month"/>-->
+<!--                <field name="amount" type="measure"/>-->
+
+<!--            </pivot>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_payment_graph"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.rental.payment.graph</field>-->
+<!--        <field name="model">estate.property.rental.payment</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <graph string="Payment Analysis"-->
+<!--                   type="bar">-->
+
+<!--                <field name="payment_method"/>-->
+<!--                <field name="amount" type="measure"/>-->
+
+<!--            </graph>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="view_estate_payment_search"-->
+<!--            model="ir.ui.view">-->
+<!--        <field name="name">estate.property.rental.payment.search</field>-->
+<!--        <field name="model">estate.property.rental.payment</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <search string="Payment Analysis">-->
+
+<!--                <field name="name"/>-->
+<!--                <field name="rental_id"/>-->
+<!--                <field name="payment_method"/>-->
+<!--                <field name="state"/>-->
+
+<!--                <filter name="registered"-->
+<!--                        string="Registered"-->
+<!--                        domain="[('state','=','registered')]"/>-->
+
+<!--                <group expand="0" string="Group By">-->
+
+<!--                    <filter name="group_method"-->
+<!--                            string="Payment Method"-->
+<!--                            context="{'group_by':'payment_method'}"/>-->
+
+<!--                    <filter name="group_state"-->
+<!--                            string="Payment Status"-->
+<!--                            context="{'group_by':'state'}"/>-->
+
+<!--                    <filter name="group_rental"-->
+<!--                            string="Rental"-->
+<!--                            context="{'group_by':'rental_id'}"/>-->
+
+<!--                    <filter name="group_payment_date"-->
+<!--                            string="Payment Date"-->
+<!--                            context="{'group_by':'payment_date:month'}"/>-->
+
+<!--                </group>-->
+
+<!--            </search>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="action_estate_payment_report"-->
+<!--            model="ir.actions.act_window">-->
+<!--        <field name="name">Payment Analysis</field>-->
+<!--        <field name="res_model">estate.property.rental.payment</field>-->
+<!--        <field name="view_mode">pivot,graph</field>-->
+<!--        <field name="search_view_id"-->
+<!--               ref="view_estate_payment_search"/>-->
+<!--    </record>-->
+
+
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+<!--    &lt;!&ndash; REPORTING MENUS                   &ndash;&gt;-->
+<!--    &lt;!&ndash; ================================= &ndash;&gt;-->
+
+<!--    <menuitem id="menu_estate_reporting_root"-->
+<!--              name="Reporting"-->
+<!--              sequence="90"/>-->
+
+<!--    <menuitem id="menu_estate_property_report"-->
+<!--              name="Property Analysis"-->
+<!--              parent="menu_estate_reporting_root"-->
+<!--              action="action_estate_property_report"-->
+<!--              sequence="10"/>-->
+
+<!--    <menuitem id="menu_estate_rental_report"-->
+<!--              name="Rental Analysis"-->
+<!--              parent="menu_estate_reporting_root"-->
+<!--              action="action_estate_rental_report"-->
+<!--              sequence="20"/>-->
+
+<!--    <menuitem id="menu_estate_maintenance_report"-->
+<!--              name="Maintenance Analysis"-->
+<!--              parent="menu_estate_reporting_root"-->
+<!--              action="action_estate_maintenance_report"-->
+<!--              sequence="30"/>-->
+
+<!--    <menuitem id="menu_estate_payment_report"-->
+<!--              name="Payment Analysis"-->
+<!--              parent="menu_estate_reporting_root"-->
+<!--              action="action_estate_payment_report"-->
+<!--              sequence="40"/>-->
+
+<!--</odoo>-->
+
+
 <odoo>
-
-    <!-- ================================= -->
-    <!-- PROPERTY REPORT                   -->
-    <!-- ================================= -->
-
-    <record id="view_estate_property_pivot"
-            model="ir.ui.view">
-        <field name="name">estate.property.pivot</field>
-        <field name="model">estate.property</field>
+    <record id="estate_property_rental_graph_view" model="ir.ui.view">
+        <field name="name">Rental Bar Graph</field>
+        <field name="model">estate.property.rental</field>
         <field name="arch" type="xml">
-            <pivot string="Property Analysis">
-                <field name="status" type="row"/>
-                <field name="create_date" type="col"
-                       interval="month"/>
-                <field name="total_area" type="measure"/>
-            </pivot>
-        </field>
-    </record>
-
-    <record id="view_estate_property_graph"
-            model="ir.ui.view">
-        <field name="name">estate.property.graph</field>
-        <field name="model">estate.property</field>
-        <field name="arch" type="xml">
-            <graph string="Property Analysis"
-                   type="bar">
-                <field name="status"/>
-                <field name="total_area" type="measure"/>
+            <graph string="Rental Analysis" type="bar">
+                <field name="property_id"/>
+                <field name="monthly_rent" type="measure"/>
             </graph>
         </field>
     </record>
+    <!--    <record id="estate_property_rental_pivot_view" model="ir.ui.view">-->
+    <!--        <field name="name">Rental Pivot Table</field>-->
+    <!--        <field name="model">estate.property.rental</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <pivot string="Report Pivot">-->
+    <!--                <field name="property_id" type="row"/>-->
+    <!--                <field name="state" type="col"/>-->
+    <!--                <field name="monthly_rent" type="measure"/>-->
+    <!--            </pivot>-->
+    <!--        </field>-->
+    <!--    </record>-->
 
-    <record id="view_estate_property_search"
-            model="ir.ui.view">
-        <field name="name">estate.property.search.report</field>
-        <field name="model">estate.property</field>
-        <field name="arch" type="xml">
-            <search string="Property Analysis">
-
-                <field name="name"/>
-                <field name="status"/>
-
-                <filter name="available"
-                        string="Available"
-                        domain="[('status','=','available')]"/>
-
-                <filter name="sold"
-                        string="Sold"
-                        domain="[('status','=','sold')]"/>
-
-                <group expand="0" string="Group By">
-                    <filter name="group_status"
-                            string="Status"
-                            context="{'group_by':'status'}"/>
-
-                    <filter name="group_date"
-                            string="Creation Date"
-                            context="{'group_by':'create_date:month'}"/>
-                </group>
-
-            </search>
-        </field>
-    </record>
-
-    <record id="action_estate_property_report"
-            model="ir.actions.act_window">
-        <field name="name">Property Analysis</field>
-        <field name="res_model">estate.property</field>
-        <field name="view_mode">pivot,graph</field>
-        <field name="search_view_id"
-               ref="view_estate_property_search"/>
-    </record>
-
-
-    <!-- ================================= -->
-    <!-- RENTAL REPORT                     -->
-    <!-- ================================= -->
-
-    <record id="view_estate_rental_pivot"
-            model="ir.ui.view">
-        <field name="name">estate.property.rental.pivot</field>
+    <record id="report_view_pivot" model="ir.ui.view">
+        <field name="name">Rental Pivot Table</field>
         <field name="model">estate.property.rental</field>
         <field name="arch" type="xml">
-            <pivot string="Rental Analysis">
-                <field name="state" type="row"/>
-                <field name="start_date" type="col"
-                       interval="month"/>
+            <pivot string="Rental Pivot Table">
+                <field name="property_id" type="row"/>
+                <field name="property_id" type="col"/>
                 <field name="monthly_rent" type="measure"/>
+                <field name="deposit" type="measure"/>
             </pivot>
         </field>
     </record>
 
-    <record id="view_estate_rental_graph"
-            model="ir.ui.view">
-        <field name="name">estate.property.rental.graph</field>
+    <record id="report_estate_rental_view_graph" model="ir.ui.view">
+        <field name="name">Rental Graph</field>
         <field name="model">estate.property.rental</field>
         <field name="arch" type="xml">
-            <graph string="Rental Analysis"
-                   type="bar">
+            <graph string="Rental Graph" type="bar" stacked="1">
                 <field name="state"/>
-                <field name="monthly_rent" type="measure"/>
+                <field name="monthly_rent" type="measure" operator="avg"/>
+                <field name="deposit" type="measure" operator="sum"/>
             </graph>
         </field>
     </record>
 
-    <record id="view_estate_rental_search_report"
-            model="ir.ui.view">
-        <field name="name">estate.property.rental.search.report</field>
+    <record id="report_estate_rental_view_search" model="ir.ui.view">
+        <field name="name">report.view.search</field>
         <field name="model">estate.property.rental</field>
         <field name="arch" type="xml">
-            <search string="Rental Analysis">
-
-                <field name="name"/>
+            <search string="Search Title">
                 <field name="property_id"/>
                 <field name="tenant_id"/>
+                <field name="monthly_rent"/>
                 <field name="state"/>
 
-                <filter name="active_rentals"
-                        string="Active"
-                        domain="[('state','=','active')]"/>
-
-                <filter name="expired_rentals"
-                        string="Expired"
-                        domain="[('state','=','expired')]"/>
-
+                <filter name="active_rentals" string="Active" domain="[('state','=', 'active')]"/>
+                <filter name="expired_rentals" string="Expired" domain="[('state','=', 'expired')]"/>
+                <filter name="active_or_expired" string="Active or Expired"
+                        domain="[('state','in', ['active', 'expired'])]"/>
+                <filter name="high_rent" string="High Rent" domain="[('monthly_rent','>', 5000)]"/>
                 <group expand="0" string="Group By">
-
-                    <filter name="group_state"
-                            string="Status"
-                            context="{'group_by':'state'}"/>
-
-                    <filter name="group_tenant"
-                            string="Tenant"
-                            context="{'group_by':'tenant_id'}"/>
-
-                    <filter name="group_property"
-                            string="Property"
-                            context="{'group_by':'property_id'}"/>
-
-                    <filter name="group_start_date"
-                            string="Start Date"
-                            context="{'group_by':'start_date:month'}"/>
-
+                    <filter name="property_id" string="Property" context="{
+                    'group_by' : 'property_id'
+                    }"/>
+                    <filter name="tenant_id" string="Tenant" context="{
+                    'group_by' : 'tenant_id'
+                    }"/>
+                    <filter name="state" string="State" context="{
+                    'group_by' : 'state'
+                    }"/>
                 </group>
-
             </search>
         </field>
     </record>
 
-    <record id="action_estate_rental_report"
-            model="ir.actions.act_window">
+    <record id="estate_property_rental_payment_graph_view" model="ir.ui.view">
+        <field name="name">Rental Payment Graph</field>
+        <field name="model">estate.property.rental.payment</field>
+        <field name="arch" type="xml">
+            <graph string="Payment Graph" type="line">
+                <field name="payment_date" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="estate_property_rental_payment_search_view" model="ir.ui.view">
+        <field name="name">Rental Payment Search</field>
+        <field name="model">estate.property.rental.payment</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="exclude_cancelled"
+                        string="Not Cancelled"
+                        domain="[('state', '!=', 'cancelled')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="estate_property_rental_payment_pivot" model="ir.ui.view">
+        <field name="name">Rental Payment Pivot</field>
+        <field name="model">estate.property.rental.payment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="payment_date" interval="month" type="row"/>
+                <field name="payment_method" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="estate_property_rental_anaylsis_action" model="ir.actions.act_window">
         <field name="name">Rental Analysis</field>
         <field name="res_model">estate.property.rental</field>
-        <field name="view_mode">pivot,graph</field>
-        <field name="search_view_id"
-               ref="view_estate_rental_search_report"/>
+        <field name="search_view_id" ref="report_estate_rental_view_search"/>
+        <field name="view_mode">graph,list,pivot</field>
     </record>
 
 
-    <!-- ================================= -->
-    <!-- MAINTENANCE REPORT                -->
-    <!-- ================================= -->
-
-    <record id="view_estate_maintenance_pivot"
-            model="ir.ui.view">
-        <field name="name">estate.property.maintenance.pivot</field>
-        <field name="model">estate.property.maintenance</field>
-        <field name="arch" type="xml">
-            <pivot string="Maintenance Analysis">
-
-                <field name="state" type="row"/>
-                <field name="create_date" type="col"
-                       interval="month"/>
-
-                <field name="estimated_cost" type="measure"/>
-                <field name="actual_cost" type="measure"/>
-
-            </pivot>
-        </field>
-    </record>
-
-    <record id="view_estate_maintenance_graph"
-            model="ir.ui.view">
-        <field name="name">estate.property.maintenance.graph</field>
-        <field name="model">estate.property.maintenance</field>
-        <field name="arch" type="xml">
-            <graph string="Maintenance Costs"
-                   type="bar">
-
-                <field name="state"/>
-                <field name="actual_cost" type="measure"/>
-
-            </graph>
-        </field>
-    </record>
-
-    <record id="view_estate_maintenance_search"
-            model="ir.ui.view">
-        <field name="name">estate.property.maintenance.search</field>
-        <field name="model">estate.property.maintenance</field>
-        <field name="arch" type="xml">
-            <search string="Maintenance Analysis">
-
-                <field name="property_id"/>
-                <field name="technician_id"/>
-                <field name="state"/>
-
-                <group expand="0" string="Group By">
-
-                    <filter name="group_maintenance_state"
-                            string="Status"
-                            context="{'group_by':'state'}"/>
-
-                    <filter name="group_technician"
-                            string="Technician"
-                            context="{'group_by':'technician_id'}"/>
-
-                    <filter name="group_property"
-                            string="Property"
-                            context="{'group_by':'property_id'}"/>
-
-                </group>
-
-            </search>
-        </field>
-    </record>
-
-    <record id="action_estate_maintenance_report"
-            model="ir.actions.act_window">
-        <field name="name">Maintenance Analysis</field>
-        <field name="res_model">estate.property.maintenance</field>
-        <field name="view_mode">pivot,graph</field>
-        <field name="search_view_id"
-               ref="view_estate_maintenance_search"/>
-    </record>
-
-
-    <!-- ================================= -->
-    <!-- RENTAL PAYMENT REPORT             -->
-    <!-- ================================= -->
-
-    <record id="view_estate_payment_pivot"
-            model="ir.ui.view">
-        <field name="name">estate.property.rental.payment.pivot</field>
-        <field name="model">estate.property.rental.payment</field>
-        <field name="arch" type="xml">
-            <pivot string="Payment Analysis">
-
-                <field name="method" type="row"/>
-                <field name="payment_date" type="col"
-                       interval="month"/>
-
-                <field name="amount" type="measure"/>
-
-            </pivot>
-        </field>
-    </record>
-
-    <record id="view_estate_payment_graph"
-            model="ir.ui.view">
-        <field name="name">estate.property.rental.payment.graph</field>
-        <field name="model">estate.property.rental.payment</field>
-        <field name="arch" type="xml">
-            <graph string="Payment Analysis"
-                   type="bar">
-
-                <field name="method"/>
-                <field name="amount" type="measure"/>
-
-            </graph>
-        </field>
-    </record>
-
-    <record id="view_estate_payment_search"
-            model="ir.ui.view">
-        <field name="name">estate.property.rental.payment.search</field>
-        <field name="model">estate.property.rental.payment</field>
-        <field name="arch" type="xml">
-            <search string="Payment Analysis">
-
-                <field name="name"/>
-                <field name="rental_id"/>
-                <field name="method"/>
-                <field name="state"/>
-
-                <filter name="registered"
-                        string="Registered"
-                        domain="[('state','=','registered')]"/>
-
-                <group expand="0" string="Group By">
-
-                    <filter name="group_method"
-                            string="Payment Method"
-                            context="{'group_by':'method'}"/>
-
-                    <filter name="group_state"
-                            string="Payment Status"
-                            context="{'group_by':'state'}"/>
-
-                    <filter name="group_rental"
-                            string="Rental"
-                            context="{'group_by':'rental_id'}"/>
-
-                    <filter name="group_payment_date"
-                            string="Payment Date"
-                            context="{'group_by':'payment_date:month'}"/>
-
-                </group>
-
-            </search>
-        </field>
-    </record>
-
-    <record id="action_estate_payment_report"
-            model="ir.actions.act_window">
-        <field name="name">Payment Analysis</field>
+    <record id="estate_property_rental_payment_anaylsis_action" model="ir.actions.act_window">
+        <field name="name">Rental Analysis</field>
         <field name="res_model">estate.property.rental.payment</field>
-        <field name="view_mode">pivot,graph</field>
-        <field name="search_view_id"
-               ref="view_estate_payment_search"/>
+        <field name="search_view_id" ref="estate_property_rental_payment_search_view"/>
+        <field name="view_mode">graph,list,pivot</field>
     </record>
 
-
-    <!-- ================================= -->
-    <!-- REPORTING MENUS                   -->
-    <!-- ================================= -->
-
-    <menuitem id="menu_estate_reporting_root"
-              name="Reporting"
-              sequence="90"/>
-
-    <menuitem id="menu_estate_property_report"
-              name="Property Analysis"
-              parent="menu_estate_reporting_root"
-              action="action_estate_property_report"
-              sequence="10"/>
-
-    <menuitem id="menu_estate_rental_report"
-              name="Rental Analysis"
-              parent="menu_estate_reporting_root"
-              action="action_estate_rental_report"
-              sequence="20"/>
-
-    <menuitem id="menu_estate_maintenance_report"
-              name="Maintenance Analysis"
-              parent="menu_estate_reporting_root"
-              action="action_estate_maintenance_report"
-              sequence="30"/>
-
-    <menuitem id="menu_estate_payment_report"
-              name="Payment Analysis"
-              parent="menu_estate_reporting_root"
-              action="action_estate_payment_report"
-              sequence="40"/>
-
+    <menuitem
+            id="estate_rental_analysis_menu" name="Rental Analysis" parent="Real_Estate_rental_menu_root"
+            action="estate_property_rental_anaylsis_action" sequence="50"
+    />
+    <menuitem
+            id="estate_rental_payment_analysis_menu" name="Rental Payment Analysis" parent="Real_Estate_rental_menu_root"
+            action="estate_property_rental_payment_anaylsis_action" sequence="51"
+    />
 </odoo>

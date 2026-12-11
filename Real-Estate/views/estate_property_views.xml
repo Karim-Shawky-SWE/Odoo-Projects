@@ -20,7 +20,7 @@
             <form string="Property Form">
                 <header>
                     <button name="action_accept_best_offer" type="object" string="Accept Offer" invisible="status != 'available'" class="btn-primary"/>
-                    <button name="action_open_status_wizard" type="object" string="Change State" class="btn-primary" groups="Real-Estate"/>
+                    <button name="action_open_status_wizard" type="object" string="Change State" class="btn-primary" groups="Real-Estate.group_estate_user"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -34,7 +34,7 @@
                                    widget="statinfo"
                                    string="Maintenance"/>
                         </button>
-                        <div class="oe_stat_button btn">
+                        <div class="oe_stat_button">
                             <span class="o_stat_info">
                                 <field name="maintenance_cost" widget="monetary"
                                        class="o_stat_value"/>
