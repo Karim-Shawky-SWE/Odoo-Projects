@@ -17,6 +17,7 @@
      'views/estate_property_viewing_view.xml',
      'views/estate_property_tag_views.xml',
      'views/estate_property_rental_views.xml',
+     'views/estate_property_rental_payment_views.xml',
      'views/estate_property_maintenance_views.xml',
      'views/report_views.xml',
      'wizards/estate_property_viewing_reschdule_views.xml',

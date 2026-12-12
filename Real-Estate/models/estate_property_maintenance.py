@@ -18,7 +18,7 @@ class EstatePropertyMaintenance(models.Model):
         default=lambda self: self.env.company)
     currency_id = fields.Many2one('res.currency',related='company_id.currency_id',string='Currency')
     description = fields.Text()
-    request_date = fields.Date(default=fields.Date.today, readonly=True)
+    request_date = fields.Date(default=fields.Date.today)
     scheduled_date = fields.Date(string='Scheduled Date', required=True)
     completion_date = fields.Date()
     priority = fields.Selection([

@@ -116,5 +116,5 @@
         <field name="res_model">estate.property.rental</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id='estate_property_rental_view' name="Estate Property Rental" parent="Real_Estate_rental_menu_root" action="estate_property_rental_action" sequence="6"/>
+    <menuitem id='estate_property_rental_view' name="Rental" parent="Real_Estate_rental_menu_root" action="estate_property_rental_action" sequence="6"/>
 </odoo>
